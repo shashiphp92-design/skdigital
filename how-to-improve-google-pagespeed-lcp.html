@@ -63,7 +63,8 @@
   <!-- Core Stylesheet with Cache Busting -->
   <link rel="preload" href="fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.min.css?v=6.2">
+  <link rel="stylesheet" href="css/style.min.css?v=6.4">
+  <link rel="stylesheet" href="css/fa.min.css?v=6.4">
 
   <!-- Scoped Styling for Featured Media -->
   <style>
@@ -301,7 +302,8 @@
 
           <!-- Section 2 -->
           <h2 id="core-metrics">2. The Core Web Vitals Benchmark Hierarchy</h2>
-          <table class="comparison-table" style="margin: 24px 0;">
+          <div class="comparison-table-wrap" style="margin: 24px 0;">
+            <table class="comparison-table">
             <thead>
               <tr>
                 <th>Core Web Vital</th>
@@ -327,6 +329,7 @@
               </tr>
             </tbody>
           </table>
+          </div>
 
           <!-- Section 3 -->
           <h2 id="step-1-diagnostics">3. Step 1: Diagnose Real Field Data vs. Lab Data</h2>

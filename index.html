@@ -70,7 +70,8 @@
   <!-- Core Stylesheet with Cache Busting -->
   <link rel="preload" href="fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.min.css?v=6.3">
+  <link rel="stylesheet" href="css/style.min.css?v=6.4">
+  <link rel="stylesheet" href="css/fa.min.css?v=6.4">
 
   <!-- Scoped Cache-Proof Styling for Blog Slider and Responsive Contact Form -->
   <style>
@@ -186,11 +187,22 @@
       line-height: 1.55 !important;
       color: #94a3b8 !important;
       margin-bottom: 16px !important;
+      flex: 0 0 auto !important;
       display: -webkit-box !important;
       -webkit-line-clamp: 3 !important;
       line-clamp: 3 !important;
       -webkit-box-orient: vertical !important;
       overflow: hidden !important;
+    }
+    .blog-slider-card .blog-card-footer {
+      margin-top: auto !important;
+      gap: 10px !important;
+      flex-wrap: wrap !important;
+    }
+    .blog-slider-card .blog-card-author,
+    .blog-slider-card .blog-card-link {
+      white-space: nowrap !important;
+      font-size: 0.84rem !important;
     }
     .blog-slider-dots {
       display: flex !important;

@@ -1605,7 +1605,17 @@ section[id], div[id] {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   padding: 16px 20px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   transition: all 0.25s ease;
+}
+
+.contact-methods li a > div,
+.contact-methods li .method > div {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: break-word;
 }
 
 .contact-methods li a:hover {
@@ -3673,8 +3683,10 @@ section[id], div[id] {
     display: none;
   }
   .nav-cta .btn-whatsapp {
-    width: 40px;
-    height: 40px;
+    width: 54px;
+    min-width: 54px;
+    height: 48px;
+    min-height: 48px;
     padding: 0;
     display: inline-flex;
     align-items: center;
@@ -3686,7 +3698,7 @@ section[id], div[id] {
     display: none;
   }
   .nav-cta .btn-whatsapp i {
-    font-size: 1.25rem;
+    font-size: 1.35rem;
     margin: 0;
   }
   .hero-grid,
@@ -5784,6 +5796,18 @@ body {
     display: none !important;
   }
 
+  .nav-cta .btn-whatsapp {
+    width: 54px !important;
+    min-width: 54px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 !important;
+  }
+
+  .nav-cta .btn-whatsapp i {
+    font-size: 1.35rem !important;
+  }
+
   .nav-menu {
     position: fixed !important;
     top: 70px !important;
@@ -5878,6 +5902,44 @@ body {
   }
   .nav-cta {
     gap: 8px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-header .container {
+    padding: 0 10px !important;
+  }
+  .nav-wrap {
+    gap: 6px !important;
+  }
+  .logo {
+    gap: 6px !important;
+  }
+  .logo .logo-img {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .logo-text .brand-title {
+    font-size: 0.88rem !important;
+  }
+  .logo-badge-cloud {
+    padding: 1px 5px !important;
+    font-size: 0.62rem !important;
+  }
+  .nav-cta {
+    gap: 6px !important;
+  }
+  .nav-cta .btn-whatsapp {
+    width: 46px !important;
+    min-width: 46px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+  }
+  .nav-toggle {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
   }
 }
 
