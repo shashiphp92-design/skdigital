@@ -5,8 +5,28 @@
   <meta name="referrer" content="no-referrer-when-downgrade">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-323GZ37944"></script>
+  <!-- Google tag (gtag.js) - Deferred on interaction/load for zero TBT -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-323GZ37944');
+    (function(){
+      var loaded = false;
+      function loadGA(){
+        if(loaded) return; loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-323GZ37944';
+        document.head.appendChild(s);
+      }
+      ['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){
+        window.addEventListener(ev, loadGA, {once:true, passive:true});
+      });
+      if (document.readyState === 'complete') setTimeout(loadGA, 4500);
+      else window.addEventListener('load', function(){ setTimeout(loadGA, 4500); }, {once:true});
+    })();
+  </script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -35,14 +55,12 @@
   <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Core Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=6.1">
+  <link rel="preload" href="fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.min.css?v=6.2">
 
   <!-- Font Awesome: Asynchronous & Non-render-blocking -->
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
-  </noscript>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -273,6 +291,6 @@
   </footer>
 
   <a href="https://wa.me/917986288635?text=Hi%20Shashi%2C%20I" target="_blank" rel="noopener" class="wa-float" data-wa-message="Hi Shashi, I'm interested in website maintenance." aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i><span class="tooltip">Chat with me on WhatsApp</span></a>
-  <script src="js/main.js?v=6.1" defer></script>
+  <script src="js/main.min.js?v=6.2" defer></script>
 </body>
 </html>

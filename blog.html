@@ -5,8 +5,28 @@
   <meta name="referrer" content="no-referrer-when-downgrade">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-323GZ37944"></script>
+  <!-- Google tag (gtag.js) - Deferred on interaction/load for zero TBT -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-323GZ37944');
+    (function(){
+      var loaded = false;
+      function loadGA(){
+        if(loaded) return; loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-323GZ37944';
+        document.head.appendChild(s);
+      }
+      ['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){
+        window.addEventListener(ev, loadGA, {once:true, passive:true});
+      });
+      if (document.readyState === 'complete') setTimeout(loadGA, 4500);
+      else window.addEventListener('load', function(){ setTimeout(loadGA, 4500); }, {once:true});
+    })();
+  </script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -46,7 +66,9 @@
   <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Core Stylesheet with Cache Busting -->
-  <link rel="stylesheet" href="css/style.css?v=6.1">
+  <link rel="preload" href="fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.min.css?v=6.2">
 
   <!-- Scoped Styling for Blog Controls & Filters (Cache-Proof) -->
   <style>
@@ -127,11 +149,7 @@
   </style>
 
   <!-- Font Awesome: Asynchronous & Non-render-blocking -->
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
-  </noscript>
+
 
   <!-- Structured Data: JSON-LD Blog / CollectionPage -->
   <script type="application/ld+json">
@@ -329,7 +347,7 @@
               </div>
               <div class="blog-card-footer">
                 <span class="blog-card-author"><i class="fa-solid fa-user-tie"></i> Shashi Kumar</span>
-                <a href="wordpress-critical-error-fix-guide.html" class="blog-card-link" aria-label="Read full guide: How to Fix WordPress Critical Error">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="wordpress-critical-error-fix-guide.html" class="blog-card-link" aria-label="Read full guide: How to Fix WordPress Critical Error">Read Fix Guide <i class="fa-solid fa-arrow-right"></i></a>
               </div>
             </div>
           </article>
@@ -363,7 +381,7 @@
               </div>
               <div class="blog-card-footer">
                 <span class="blog-card-author"><i class="fa-solid fa-user-tie"></i> Shashi Kumar</span>
-                <a href="cost-to-build-startup-mvp-2026.html" class="blog-card-link" aria-label="Read full breakdown: How Much Does It Cost to Build an MVP for a Startup in 2026?">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="cost-to-build-startup-mvp-2026.html" class="blog-card-link" aria-label="Read full breakdown: How Much Does It Cost to Build an MVP for a Startup in 2026?">View MVP Costs <i class="fa-solid fa-arrow-right"></i></a>
               </div>
             </div>
           </article>
@@ -397,7 +415,7 @@
               </div>
               <div class="blog-card-footer">
                 <span class="blog-card-author"><i class="fa-solid fa-user-tie"></i> Shashi Kumar</span>
-                <a href="small-business-website-cost.html" class="blog-card-link" aria-label="Read full article: How Much Does a Small Business Website Cost in 2026?">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="small-business-website-cost.html" class="blog-card-link" aria-label="Read full article: How Much Does a Small Business Website Cost in 2026?">View Cost Guide <i class="fa-solid fa-arrow-right"></i></a>
               </div>
             </div>
           </article>
@@ -431,7 +449,7 @@
               </div>
               <div class="blog-card-footer">
                 <span class="blog-card-author"><i class="fa-solid fa-user-tie"></i> Shashi Kumar</span>
-                <a href="shopify-vs-woocommerce.html" class="blog-card-link" aria-label="Read full article: Shopify vs WooCommerce: Which Is Better for Your Business in 2026?">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="shopify-vs-woocommerce.html" class="blog-card-link" aria-label="Read full article: Shopify vs WooCommerce: Which Is Better for Your Business in 2026?">Compare Platforms <i class="fa-solid fa-arrow-right"></i></a>
               </div>
             </div>
           </article>
@@ -465,7 +483,7 @@
               </div>
               <div class="blog-card-footer">
                 <span class="blog-card-author"><i class="fa-solid fa-user-tie"></i> Shashi Kumar</span>
-                <a href="shopify-speed-optimization-guide.html" class="blog-card-link" aria-label="Read full article: Shopify Speed Optimization Guide (2026): Improve Mobile &amp; Desktop Performance">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="shopify-speed-optimization-guide.html" class="blog-card-link" aria-label="Read full article: Shopify Speed Optimization Guide (2026): Improve Mobile &amp; Desktop Performance">Read Speed Guide <i class="fa-solid fa-arrow-right"></i></a>
               </div>
             </div>
           </article>
@@ -499,7 +517,7 @@
               </div>
               <div class="blog-card-footer">
                 <span class="blog-card-author"><i class="fa-solid fa-user-tie"></i> Shashi Kumar</span>
-                <a href="flutter-vs-react-native-2026.html" class="blog-card-link" aria-label="Read full article: Flutter vs React Native in 2026: Architecture, Performance, and Cost Comparison">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="flutter-vs-react-native-2026.html" class="blog-card-link" aria-label="Read full article: Flutter vs React Native in 2026: Architecture, Performance, and Cost Comparison">Compare Frameworks <i class="fa-solid fa-arrow-right"></i></a>
               </div>
             </div>
           </article>
@@ -533,7 +551,7 @@
               </div>
               <div class="blog-card-footer">
                 <span class="blog-card-author"><i class="fa-solid fa-user-tie"></i> Shashi Kumar</span>
-                <a href="custom-website-vs-website-builder.html" class="blog-card-link" aria-label="Read full article: Custom Website vs Website Builder: Which Is Right for Your Business in 2026?">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="custom-website-vs-website-builder.html" class="blog-card-link" aria-label="Read full article: Custom Website vs Website Builder: Which Is Right for Your Business in 2026?">Compare Options <i class="fa-solid fa-arrow-right"></i></a>
               </div>
             </div>
           </article>
@@ -567,7 +585,7 @@
               </div>
               <div class="blog-card-footer">
                 <span class="blog-card-author"><i class="fa-solid fa-user-tie"></i> Shashi Kumar</span>
-                <a href="freelance-developer-vs-web-agency.html" class="blog-card-link" aria-label="Read full article: Freelance Senior Developer vs Web Agency: Cost, Quality &amp; Speed Breakdown">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="freelance-developer-vs-web-agency.html" class="blog-card-link" aria-label="Read full article: Freelance Senior Developer vs Web Agency: Cost, Quality &amp; Speed Breakdown">Compare Models <i class="fa-solid fa-arrow-right"></i></a>
               </div>
             </div>
           </article>
@@ -601,7 +619,7 @@
               </div>
               <div class="blog-card-footer">
                 <span class="blog-card-author"><i class="fa-solid fa-user-tie"></i> Shashi Kumar</span>
-                <a href="how-to-improve-google-pagespeed-lcp.html" class="blog-card-link" aria-label="Read full article: How to Improve Google PageSpeed &amp; Fix Largest Contentful Paint (LCP)">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="how-to-improve-google-pagespeed-lcp.html" class="blog-card-link" aria-label="Read full article: How to Improve Google PageSpeed &amp; Fix Largest Contentful Paint (LCP)">Read LCP Guide <i class="fa-solid fa-arrow-right"></i></a>
               </div>
             </div>
           </article>
@@ -635,7 +653,7 @@
               </div>
               <div class="blog-card-footer">
                 <span class="blog-card-author"><i class="fa-solid fa-user-tie"></i> Shashi Kumar</span>
-                <a href="website-maintenance-plan-small-business.html" class="blog-card-link" aria-label="Read full article: Website Maintenance Plan for Small Business: 2026 Checklist &amp; Costs">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="website-maintenance-plan-small-business.html" class="blog-card-link" aria-label="Read full article: Website Maintenance Plan for Small Business: 2026 Checklist &amp; Costs">View Maintenance Guide <i class="fa-solid fa-arrow-right"></i></a>
               </div>
             </div>
           </article>
@@ -669,7 +687,7 @@
               </div>
               <div class="blog-card-footer">
                 <span class="blog-card-author"><i class="fa-solid fa-user-tie"></i> Shashi Kumar</span>
-                <a href="conversion-rate-optimization-audit-guide.html" class="blog-card-link" aria-label="Read full article: Conversion Rate Optimization Audit: How to Uncover Hidden Leaks">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="conversion-rate-optimization-audit-guide.html" class="blog-card-link" aria-label="Read full article: Conversion Rate Optimization Audit: How to Uncover Hidden Leaks">Read CRO Guide <i class="fa-solid fa-arrow-right"></i></a>
               </div>
             </div>
           </article>
@@ -757,7 +775,7 @@
   <a href="https://wa.me/917986288635?text=Hi%20Shashi%2C%20I%20have%20a%20question%20about%20your%20articles." target="_blank" rel="noopener" class="wa-float" data-wa-message="Hi Shashi, I have a question about your articles." aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i><span class="tooltip">Chat with me on WhatsApp</span></a>
 
   <!-- Main JavaScript File with Cache Busting -->
-  <script src="js/main.js?v=6.1" defer></script>
+  <script src="js/main.min.js?v=6.2" defer></script>
 
   <!-- Interactive Filter & Search Script for blog.html -->
   <script>

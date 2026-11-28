@@ -5,8 +5,28 @@
   <meta name="referrer" content="no-referrer-when-downgrade">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-323GZ37944"></script>
+  <!-- Google tag (gtag.js) - Deferred on interaction/load for zero TBT -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-323GZ37944');
+    (function(){
+      var loaded = false;
+      function loadGA(){
+        if(loaded) return; loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-323GZ37944';
+        document.head.appendChild(s);
+      }
+      ['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){
+        window.addEventListener(ev, loadGA, {once:true, passive:true});
+      });
+      if (document.readyState === 'complete') setTimeout(loadGA, 4500);
+      else window.addEventListener('load', function(){ setTimeout(loadGA, 4500); }, {once:true});
+    })();
+  </script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -49,11 +69,14 @@
   <link rel="manifest" href="site.webmanifest">
 
   <link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jakarta-symbols.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Core Stylesheet with Cache Busting -->
-  <link rel="stylesheet" href="css/style.css?v=6.1">
+  <link rel="preload" href="fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.min.css?v=6.2">
 
   <!-- Scoped Cache-Proof Styling for Blog Slider and Responsive Contact Form -->
   <style>
@@ -281,11 +304,7 @@
   </style>
 
   <!-- Font Awesome -->
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
-  </noscript>
+
 
   <!-- Structured Data: ProfessionalService, Person, OfferCatalog & FAQPage -->
   <script type="application/ld+json">
@@ -550,7 +569,7 @@
   <header class="site-header" id="site-header">
     <div class="container nav-wrap">
       <!-- Left: Brand Logo with .cloud & Shashi Kumar badge -->
-      <a href="index.html" class="logo" aria-label="SK DIGITAL — Shashi Kumar">
+      <a href="index.html" class="logo">
         <picture>
           <source srcset="images/logo.webp" type="image/webp">
           <img src="images/logo.png" alt="website development and speed optimization services by SK Digital Shashi Kumar" class="logo-img" width="60" height="60" fetchpriority="high" decoding="async">
@@ -597,7 +616,7 @@
             <!-- Top Trust Pill -->
             <div class="hero-trust-pill">
               <span class="pulse-dot"></span>
-              <span>Available for Hire · 8+ Years Exp · 150+ Projects Delivered · <span class="star-gold">5.0★</span> Google Rated</span>
+              <span>Available for Hire · 8+ Years Exp · 150+ Projects Delivered · <span class="star-gold">5.0<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-0.12em;margin-left:1px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span> Google Rated</span>
             </div>
 
             <!-- Headline with Exact-Match Target Keywords -->
@@ -745,7 +764,7 @@
             <span class="stat-sub">Web &amp; Mobile Systems</span>
           </div>
           <div class="hero-stat-card">
-            <strong class="stat-number star-gold">5.0 ★</strong>
+            <strong class="stat-number star-gold">5.0 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-0.1em"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></strong>
             <span class="stat-label">Client Rating</span>
             <span class="stat-sub">Verified Google Reviews</span>
           </div>
@@ -804,7 +823,7 @@
                 <span>Shopify</span>
               </div>
               <div class="bento-card-actions">
-                <a href="website-development.html" class="bento-detail-link" aria-label="Explore Website Development Services">
+                <a href="website-development.html" class="bento-detail-link">
                   <span>Explore Web Development</span> <i class="fa-solid fa-arrow-right"></i>
                 </a>
                 <button type="button" class="bento-quote-link" onclick="preselectService('static')">
@@ -830,7 +849,7 @@
                 <span>APIs</span>
               </div>
               <div class="bento-card-actions">
-                <a href="mobile-app-development.html" class="bento-detail-link" aria-label="Explore Mobile App Development Services">
+                <a href="mobile-app-development.html" class="bento-detail-link">
                   <span>Explore Mobile Apps</span> <i class="fa-solid fa-arrow-right"></i>
                 </a>
                 <button type="button" class="bento-quote-link" onclick="preselectService('mobile')">
@@ -856,7 +875,7 @@
                 <span>90+ SLA</span>
               </div>
               <div class="bento-card-actions">
-                <a href="website-optimization.html" class="bento-detail-link" aria-label="Explore Website Speed Optimization Services">
+                <a href="website-optimization.html" class="bento-detail-link">
                   <span>Explore Speed Optimization</span> <i class="fa-solid fa-arrow-right"></i>
                 </a>
                 <button type="button" class="bento-quote-link" onclick="preselectService('speed')">
@@ -882,7 +901,7 @@
                 <span>CI/CD</span>
               </div>
               <div class="bento-card-actions">
-                <a href="software-testing.html" class="bento-detail-link" aria-label="Explore Software QA and Testing Services">
+                <a href="software-testing.html" class="bento-detail-link">
                   <span>Explore QA Testing</span> <i class="fa-solid fa-arrow-right"></i>
                 </a>
                 <button type="button" class="bento-quote-link" onclick="preselectService('qa')">
@@ -908,7 +927,7 @@
                 <span>Security</span>
               </div>
               <div class="bento-card-actions">
-                <a href="website-bug-fixing.html" class="bento-detail-link" aria-label="Explore Website Bug Fixing Services">
+                <a href="website-bug-fixing.html" class="bento-detail-link">
                   <span>Explore Bug Fixing</span> <i class="fa-solid fa-arrow-right"></i>
                 </a>
                 <button type="button" class="bento-quote-link" onclick="preselectService('bugfix')">
@@ -934,7 +953,7 @@
                 <span>Priority SLA</span>
               </div>
               <div class="bento-card-actions">
-                <a href="website-maintenance.html" class="bento-detail-link" aria-label="Explore Website Maintenance Plans">
+                <a href="website-maintenance.html" class="bento-detail-link">
                   <span>Explore Maintenance</span> <i class="fa-solid fa-arrow-right"></i>
                 </a>
                 <button type="button" class="bento-quote-link" onclick="preselectService('maintenance')">
@@ -960,7 +979,7 @@
                 <span>Actionable Roadmap</span>
               </div>
               <div class="bento-card-actions">
-                <a href="website-audit.html" class="bento-detail-link" aria-label="Explore Website UX and CRO Audit Services">
+                <a href="website-audit.html" class="bento-detail-link">
                   <span>Explore UX/UI Audits</span> <i class="fa-solid fa-arrow-right"></i>
                 </a>
                 <button type="button" class="bento-quote-link" onclick="preselectService('audit')">
@@ -987,8 +1006,8 @@
                 <span>WhatsApp CTA</span>
               </div>
               <div class="bento-card-actions">
-                <a href="https://wa.me/917986288635?text=Hi%20Shashi%2C%20I%20am%20interested%20in%20a%20Portfolio%20or%20Landing%20Page%20(from%20%E2%82%B9999)." target="_blank" rel="noopener" class="bento-detail-link" data-wa-message="Hi Shashi, I am interested in a Portfolio or Landing Page (from ₹999)." aria-label="Book Portfolio or Landing Page on WhatsApp">
-                  <span>Get Started</span> <i class="fa-solid fa-arrow-right"></i>
+                <a href="https://wa.me/917986288635?text=Hi%20Shashi%2C%20I%20am%20interested%20in%20a%20Portfolio%20or%20Landing%20Page%20(from%20%E2%82%B9999)." target="_blank" rel="noopener" class="bento-detail-link" data-wa-message="Hi Shashi, I am interested in a Portfolio or Landing Page (from ₹999).">
+                  <span>Book Portfolio on WhatsApp</span> <i class="fa-solid fa-arrow-right"></i>
                 </a>
                 <button type="button" class="bento-quote-link" onclick="preselectService('static')">
                   <i class="fa-solid fa-calculator"></i> Calculate Cost
@@ -1433,7 +1452,7 @@
             </div>
             <!-- Slider Navigation Arrows -->
             <div class="blog-slider-controls">
-              <button type="button" class="blog-slider-btn" id="homeBlogPrev" aria-label="Previous Articles">
+              <button type="button" class="blog-slider-btn" id="homeBlogPrev" aria-label="Previous Articles" disabled>
                 <i class="fa-solid fa-arrow-left"></i>
               </button>
               <button type="button" class="blog-slider-btn" id="homeBlogNext" aria-label="Next Articles">
@@ -1460,7 +1479,7 @@
               <div class="blog-card-body">
                 <div class="blog-card-meta">
                   <span class="blog-category-badge">E-Commerce Speed</span>
-                  <span class="blog-read-time"><i class="fa-regular fa-clock"></i> 8 Min Read</span>
+                  <span class="blog-read-time"><i class="fa-solid fa-clock"></i> 8 Min Read</span>
                 </div>
                 <h3 class="blog-card-title">
                   <a href="shopify-speed-optimization-guide.html">Shopify Speed Optimization Guide (2026): Improve Mobile &amp; Desktop Speed</a>
@@ -1470,7 +1489,7 @@
                 </p>
                 <div class="blog-card-footer">
                   <span class="blog-card-author"><i class="fa-solid fa-user-tie"></i> Shashi Kumar</span>
-                  <a href="shopify-speed-optimization-guide.html" class="blog-card-link" aria-label="Read full Shopify speed optimization guide">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="shopify-speed-optimization-guide.html" class="blog-card-link">Read Speed Guide <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
               </div>
             </article>
@@ -1488,7 +1507,7 @@
               <div class="blog-card-body">
                 <div class="blog-card-meta">
                   <span class="blog-category-badge">Mobile Engineering</span>
-                  <span class="blog-read-time"><i class="fa-regular fa-clock"></i> 9 Min Read</span>
+                  <span class="blog-read-time"><i class="fa-solid fa-clock"></i> 9 Min Read</span>
                 </div>
                 <h3 class="blog-card-title">
                   <a href="flutter-vs-react-native-2026.html">Flutter vs React Native in 2026: Architecture, Performance, and Cost</a>
@@ -1498,7 +1517,7 @@
                 </p>
                 <div class="blog-card-footer">
                   <span class="blog-card-author"><i class="fa-solid fa-user-tie"></i> Shashi Kumar</span>
-                  <a href="flutter-vs-react-native-2026.html" class="blog-card-link" aria-label="Read full Flutter vs React Native in 2026 comparison">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="flutter-vs-react-native-2026.html" class="blog-card-link">Compare Frameworks <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
               </div>
             </article>
@@ -1516,7 +1535,7 @@
               <div class="blog-card-body">
                 <div class="blog-card-meta">
                   <span class="blog-category-badge">Web Architecture</span>
-                  <span class="blog-read-time"><i class="fa-regular fa-clock"></i> 8 Min Read</span>
+                  <span class="blog-read-time"><i class="fa-solid fa-clock"></i> 8 Min Read</span>
                 </div>
                 <h3 class="blog-card-title">
                   <a href="custom-website-vs-website-builder.html">Custom Website vs Website Builder: Which Is Right for Your Business?</a>
@@ -1526,7 +1545,7 @@
                 </p>
                 <div class="blog-card-footer">
                   <span class="blog-card-author"><i class="fa-solid fa-user-tie"></i> Shashi Kumar</span>
-                  <a href="custom-website-vs-website-builder.html" class="blog-card-link" aria-label="Read full Custom Website vs Website Builder guide">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="custom-website-vs-website-builder.html" class="blog-card-link">Compare Options <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
               </div>
             </article>
@@ -1544,7 +1563,7 @@
               <div class="blog-card-body">
                 <div class="blog-card-meta">
                   <span class="blog-category-badge">Industry Insights</span>
-                  <span class="blog-read-time"><i class="fa-regular fa-clock"></i> 8 Min Read</span>
+                  <span class="blog-read-time"><i class="fa-solid fa-clock"></i> 8 Min Read</span>
                 </div>
                 <h3 class="blog-card-title">
                   <a href="freelance-developer-vs-web-agency.html">Freelance Senior Developer vs Web Agency: Cost, Quality &amp; Speed</a>
@@ -1554,7 +1573,7 @@
                 </p>
                 <div class="blog-card-footer">
                   <span class="blog-card-author"><i class="fa-solid fa-user-tie"></i> Shashi Kumar</span>
-                  <a href="freelance-developer-vs-web-agency.html" class="blog-card-link" aria-label="Read full Freelance Developer vs Web Agency analysis">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="freelance-developer-vs-web-agency.html" class="blog-card-link">Compare Models <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
               </div>
             </article>
@@ -1572,7 +1591,7 @@
               <div class="blog-card-body">
                 <div class="blog-card-meta">
                   <span class="blog-category-badge">Performance &amp; SEO</span>
-                  <span class="blog-read-time"><i class="fa-regular fa-clock"></i> 9 Min Read</span>
+                  <span class="blog-read-time"><i class="fa-solid fa-clock"></i> 9 Min Read</span>
                 </div>
                 <h3 class="blog-card-title">
                   <a href="how-to-improve-google-pagespeed-lcp.html">How to Improve Google PageSpeed &amp; Fix Largest Contentful Paint (LCP)</a>
@@ -1582,7 +1601,7 @@
                 </p>
                 <div class="blog-card-footer">
                   <span class="blog-card-author"><i class="fa-solid fa-user-tie"></i> Shashi Kumar</span>
-                  <a href="how-to-improve-google-pagespeed-lcp.html" class="blog-card-link" aria-label="Read full guide on improving Google PageSpeed and fixing LCP">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="how-to-improve-google-pagespeed-lcp.html" class="blog-card-link">Read LCP Guide <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
               </div>
             </article>
@@ -1600,7 +1619,7 @@
               <div class="blog-card-body">
                 <div class="blog-card-meta">
                   <span class="blog-category-badge">Web Development</span>
-                  <span class="blog-read-time"><i class="fa-regular fa-clock"></i> 8 Min Read</span>
+                  <span class="blog-read-time"><i class="fa-solid fa-clock"></i> 8 Min Read</span>
                 </div>
                 <h3 class="blog-card-title">
                   <a href="small-business-website-cost.html">How Much Does a Small Business Website Cost in 2026?</a>
@@ -1610,7 +1629,7 @@
                 </p>
                 <div class="blog-card-footer">
                   <span class="blog-card-author"><i class="fa-solid fa-user-tie"></i> Shashi Kumar</span>
-                  <a href="small-business-website-cost.html" class="blog-card-link" aria-label="Read full breakdown on small business website costs">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="small-business-website-cost.html" class="blog-card-link">View Cost Guide <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
               </div>
             </article>
@@ -1649,6 +1668,8 @@
           <div class="free-audit-form-box">
             <h3>Request Your Free Video Audit</h3>
             <p class="form-sub">No credit card required. Reviewed personally by Shashi Kumar.</p>
+            <div class="lazy-form-mount" style="min-height:290px">
+            <template data-lazy-form>
             <form id="freeAuditForm" action="https://formsubmit.co/ajax/shashi.php92@gmail.com" method="POST">
               <input type="hidden" name="_subject" value="New Free Video Audit Request - skdigital.cloud">
               <input type="hidden" name="_captcha" value="false">
@@ -1678,6 +1699,9 @@
               </div>
               <div id="auditFormStatus" class="form-status" style="display:none; margin-top:12px;"></div>
             </form>
+            </template>
+            <noscript><p><a href="contact.html" class="btn btn-primary btn-block">Request Video Audit via Contact Page</a></p></noscript>
+            </div>
           </div>
         </div>
       </div>
@@ -1722,6 +1746,8 @@
           </ul>
         </div>
 
+        <div class="lazy-form-mount" style="min-height:540px;width:100%;">
+        <template data-lazy-form>
         <form class="contact-form reveal" id="lead-form" novalidate style="background:#1e293b; border:1px solid #334155;">
           <div class="form-alert" role="alert" aria-live="polite"></div>
 
@@ -1761,10 +1787,10 @@
             <label for="budget">Approximate Budget (Optional)</label>
             <select id="budget" name="budget">
               <option value="">Select a ballpark investment range</option>
-              <option value="Under ₹25,000 / $300">Under ₹25,000 / $300</option>
-              <option value="₹25,000 – ₹50,000 / $300 – $650">₹25,000 – ₹50,000 / $300 – $650</option>
-              <option value="₹50,000 – ₹1,50,000 / $650 – $2,000">₹50,000 – ₹1,50,000 / $650 – $2,000</option>
-              <option value="₹1,50,000+ / $2,000+">₹1,50,000+ / $2,000+</option>
+              <option value="Under INR 25,000 / $300">Under INR 25,000 / $300</option>
+              <option value="INR 25,000 - 50,000 / $300 - $650">INR 25,000 - 50,000 / $300 - $650</option>
+              <option value="INR 50,000 - 1,50,000 / $650 - $2,000">INR 50,000 - 1,50,000 / $650 - $2,000</option>
+              <option value="INR 1,50,000+ / $2,000+">INR 1,50,000+ / $2,000+</option>
               <option value="Not sure yet">Not sure yet / Need guidance</option>
             </select>
           </div>
@@ -1787,6 +1813,9 @@
             <i class="fa-solid fa-shield-halved" style="color:#10b981;"></i> 100% confidential. You will also connect with Shashi on WhatsApp for immediate confirmation.
           </p>
         </form>
+        </template>
+        <noscript><p><a href="contact.html" class="btn btn-primary btn-block">Open Direct Inquiry Form</a></p></noscript>
+        </div>
       </div>
     </section>
   </main>
@@ -1796,7 +1825,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="index.html" class="logo" aria-label="SK Digital — Shashi Kumar">
+          <a href="index.html" class="logo">
             <picture><source srcset="images/logo.webp" type="image/webp"><img src="images/logo.png" alt="SK Digital Logo" class="logo-img" width="60" height="60" loading="lazy" decoding="async"></picture>
             <div class="logo-text">
               <span class="brand-title">SK DIGITAL <span class="logo-badge-cloud">.cloud</span></span>
@@ -1866,7 +1895,7 @@
   </aside>
 
   <!-- Main JavaScript File -->
-  <script src="js/main.js?v=6.1" defer></script>
+  <script src="js/main.min.js?v=6.2" defer></script>
 
   <!-- Lightweight Dependency-Free Home Blog Slider Controller -->
   <script>
@@ -1924,8 +1953,7 @@
         }
 
         track.addEventListener('scroll', updateSliderUI, { passive: true });
-        window.addEventListener('resize', updateSliderUI, { passive: true });
-        updateSliderUI();
+        var resizeBound = false; function bindResize(){ if(!resizeBound){ resizeBound=true; window.addEventListener('resize', function(){ requestAnimationFrame(updateSliderUI); }, { passive: true }); } } prevBtn.addEventListener('click', bindResize, {once:true}); nextBtn.addEventListener('click', bindResize, {once:true});
       }
 
       if (document.readyState === 'loading') {
