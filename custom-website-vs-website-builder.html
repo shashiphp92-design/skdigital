@@ -27,12 +27,6 @@
       else window.addEventListener('load', function(){ setTimeout(loadGA, 4500); }, {once:true});
     })();
   </script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-323GZ37944');
-  </script>
 
   <title>Custom Website vs Website Builder: What Should You Choose? | SK Digital</title>
   <meta name="description" content="Compare custom website development with Wix, Shopify and WordPress. Understand costs, flexibility, scalability, ownership and the right choice for your business in 2026.">
@@ -70,7 +64,7 @@
   <!-- Core Stylesheet with Cache Busting -->
   <link rel="preload" href="fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.min.css?v=6.2">
+  <link rel="stylesheet" href="css/style.min.css?v=6.3">
 
   <!-- Scoped Styling for Featured Media -->
   <style>
@@ -304,7 +298,8 @@
 
           <!-- Section 3 -->
           <h2 id="comparison-matrix">3. Comprehensive Comparison Matrix</h2>
-          <table class="comparison-table" style="margin: 24px 0;">
+          <div class="comparison-table-wrap" style="margin: 24px 0;">
+            <table class="comparison-table">
             <thead>
               <tr>
                 <th>Comparison Factor</th>
@@ -346,6 +341,7 @@
               </tr>
             </tbody>
           </table>
+          </div>
 
           <!-- Section 4 -->
           <h2 id="hidden-costs">4. Website Builder Limitations and Hidden Recurring Costs</h2>

@@ -27,12 +27,6 @@
       else window.addEventListener('load', function(){ setTimeout(loadGA, 4500); }, {once:true});
     })();
   </script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-323GZ37944');
-  </script>
 
   <!-- Primary SEO -->
   <title>Custom Web Development &amp; Speed Optimization | SK Digital</title>
@@ -76,7 +70,7 @@
   <!-- Core Stylesheet with Cache Busting -->
   <link rel="preload" href="fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.min.css?v=6.2">
+  <link rel="stylesheet" href="css/style.min.css?v=6.3">
 
   <!-- Scoped Cache-Proof Styling for Blog Slider and Responsive Contact Form -->
   <style>
@@ -175,6 +169,7 @@
       margin: 10px 0 10px 0 !important;
       display: -webkit-box !important;
       -webkit-line-clamp: 2 !important;
+      line-clamp: 2 !important;
       -webkit-box-orient: vertical !important;
       overflow: hidden !important;
     }
@@ -193,6 +188,7 @@
       margin-bottom: 16px !important;
       display: -webkit-box !important;
       -webkit-line-clamp: 3 !important;
+      line-clamp: 3 !important;
       -webkit-box-orient: vertical !important;
       overflow: hidden !important;
     }
@@ -249,13 +245,15 @@
     }
     .contact-grid {
       display: grid !important;
-      grid-template-columns: 1fr 1.3fr !important;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) !important;
       gap: 48px !important;
       width: 100% !important;
       align-items: start !important;
     }
     .contact-form {
       width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
       box-sizing: border-box !important;
       border-radius: 18px !important;
     }
@@ -272,15 +270,15 @@
     }
     @media (max-width: 960px) {
       .blog-card-grid {
-        grid-template-columns: 1fr !important;
+        grid-template-columns: minmax(0, 1fr) !important;
         gap: 24px !important;
       }
       .contact-grid {
-        grid-template-columns: 1fr !important;
+        grid-template-columns: minmax(0, 1fr) !important;
         gap: 36px !important;
       }
       .form-row {
-        grid-template-columns: 1fr !important;
+        grid-template-columns: minmax(0, 1fr) !important;
         gap: 0 !important;
       }
       .contact-form {
@@ -289,7 +287,7 @@
     }
     @media (max-width: 480px) {
       .contact-form {
-        padding: 20px 14px !important;
+        padding: 22px 16px !important;
       }
       .form-group input,
       .form-group select,
@@ -297,8 +295,9 @@
         padding: 12px 14px !important;
       }
       .btn.btn-block {
-        font-size: 0.95rem !important;
+        font-size: 0.94rem !important;
         padding: 14px 16px !important;
+        white-space: normal !important;
       }
     }
   </style>
@@ -1023,7 +1022,7 @@
     <section class="section-dark calc-callout-section" style="padding: 56px 0; background: linear-gradient(180deg, #0b1120 0%, #020617 100%); border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06);">
       <div class="container">
         <div class="calc-callout-card reveal" style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 20px; padding: 40px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);">
-          <div style="max-width: 680px;">
+          <div style="max-width: 680px; min-width: 0; flex: 1 1 320px;">
             <span class="eyebrow" style="color: #06b6d4; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px;">
               <i class="fa-solid fa-calculator"></i> Custom Project Cost Estimator
             </span>
@@ -1034,8 +1033,8 @@
               Need an accurate quote? Use our interactive 3-step cost calculator to configure your platform, architecture, design fidelity, and add-ons with 100% price transparency and instant WhatsApp summary generation.
             </p>
           </div>
-          <div style="flex-shrink: 0;">
-            <a href="cost-calculator.html" class="btn btn-emerald btn-lg btn-glow" style="padding: 18px 36px; font-size: 1.05rem; display: inline-flex; align-items: center; gap: 10px;">
+          <div class="calc-callout-actions">
+            <a href="cost-calculator.html" class="btn btn-emerald btn-lg btn-glow">
               <i class="fa-solid fa-calculator"></i> Launch Cost Calculator <i class="fa-solid fa-arrow-right"></i>
             </a>
           </div>

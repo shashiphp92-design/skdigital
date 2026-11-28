@@ -27,12 +27,6 @@
       else window.addEventListener('load', function(){ setTimeout(loadGA, 4500); }, {once:true});
     })();
   </script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-323GZ37944');
-  </script>
 
   <title>Shopify Speed Optimization Guide (2026): Improve Mobile &amp; Desktop Speed | SK Digital</title>
   <meta name="description" content="Actionable Shopify speed optimization guide for 2026. Learn how to audit apps, clean up Liquid code, fix slow themes, and optimize Core Web Vitals (LCP, INP, CLS) for higher conversion rates.">
@@ -70,7 +64,7 @@
   <!-- Core Stylesheet with Cache Busting -->
   <link rel="preload" href="fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.min.css?v=6.2">
+  <link rel="stylesheet" href="css/style.min.css?v=6.3">
 
   <!-- Scoped Mobile Responsive Styling for Featured Media (Cache-Proof) -->
   <style>
@@ -313,7 +307,8 @@
           <!-- Section 2 -->
           <h2 id="core-web-vitals">2. Understanding Shopify Core Web Vitals (LCP, INP &amp; CLS)</h2>
           <p>Google evaluates user experience based on three strict Core Web Vitals thresholds assessed at the <strong>75th percentile</strong> of real-world visits:</p>
-          <table class="comparison-table" style="margin: 24px 0;">
+          <div class="comparison-table-wrap" style="margin: 24px 0;">
+            <table class="comparison-table">
             <thead>
               <tr>
                 <th>Metric</th>
@@ -339,6 +334,7 @@
               </tr>
             </tbody>
           </table>
+          </div>
 
           <!-- Section 3 -->
           <h2 id="audit-apps">3. Audit Apps &amp; Eliminate Shopify App Bloat</h2>
