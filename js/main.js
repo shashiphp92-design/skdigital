@@ -14,7 +14,7 @@
 
   const WHATSAPP_NUMBER = '917986288635'; // +91 7986288635
   const EMAIL = 'shashi@skdigital.cloud';
-  const MAIL_ENDPOINT = ''; // Paste Google Apps Script Web App /exec URL here
+  const MAIL_ENDPOINT = 'https://script.google.com/macros/s/AKfycbys_AsoRPg51KQ27mLMsumTTyC5o1_jgYZZfi4-T3T0AdbEvVf_AtG9O2mwlC-PCWfkaw/exec';
 
   const sendLeadEmail = async (payload) => {
     if (!MAIL_ENDPOINT || !/^https:\/\//.test(MAIL_ENDPOINT)) return false;
