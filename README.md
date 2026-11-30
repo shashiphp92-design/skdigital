@@ -92,7 +92,7 @@ Right-click `index.html` and select **"Open with Live Server"**.
 All primary contact settings are centralized in [js/main.js](file:///c:/Users/shash/Downloads/GenCode/js/main.js):
 
 - **WhatsApp Phone Number:** Change `const WHATSAPP_NUMBER = '917986288635';` (International format without leading `+`).
-- **Support Email:** Change `const EMAIL = 'shashi.php92@gmail.com';`.
+- **Support Email:** Change `const EMAIL = 'shashi@skdigital.cloud';`.
 - **Form Storage Endpoint:** Modify `fetch('tables/leads', ...)` in `js/main.js` to point to your backend API, Supabase, Firebase, or serverless function.
 
 ---

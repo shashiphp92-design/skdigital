@@ -13,7 +13,7 @@
   'use strict';
 
   const WHATSAPP_NUMBER = '917986288635'; // +91 7986288635
-  const EMAIL = 'shashi.php92@gmail.com';
+  const EMAIL = 'shashi@skdigital.cloud';
 
 
   /* ---------- GA4 Event Helper ---------- */
