@@ -14,6 +14,24 @@
 
   const WHATSAPP_NUMBER = '917986288635'; // +91 7986288635
   const EMAIL = 'shashi@skdigital.cloud';
+  const MAIL_ENDPOINT = ''; // Paste Google Apps Script Web App /exec URL here
+
+  const sendLeadEmail = async (payload) => {
+    if (!MAIL_ENDPOINT || !/^https:\/\//.test(MAIL_ENDPOINT)) return false;
+    try {
+      const res = await fetch(MAIL_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        redirect: 'follow'
+      });
+      if (!res.ok) return false;
+      const resData = await res.json().catch(() => null);
+      return !!(resData && resData.ok);
+    } catch (err) {
+      return false;
+    }
+  };
 
 
   /* ---------- GA4 Event Helper ---------- */
@@ -551,30 +569,16 @@
         submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
       }
 
-      let emailSent = false;
-      try {
-        const emailPayload = {
-          form_type: 'contact',
-          name: data.name,
-          email: data.email,
-          phone: data.phone || 'Not provided',
-          service: data.service,
-          budget: data.budget || 'Not specified',
-          message: data.message,
-          source_page: data.source_page
-        };
-
-        const res = await fetch('api/send-mail.php', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(emailPayload)
-        });
-
-        const resData = await res.json().catch(() => null);
-        if (res.ok && resData && resData.ok) emailSent = true;
-      } catch (err) {
-        emailSent = false;
-      }
+      const emailSent = await sendLeadEmail({
+        form_type: 'contact',
+        name: data.name,
+        email: data.email,
+        phone: data.phone || 'Not provided',
+        service: data.service,
+        budget: data.budget || 'Not specified',
+        message: data.message,
+        source_page: data.source_page
+      });
 
       const waText =
         'Hi Shashi! New project inquiry from skdigital.cloud:%0A%0A' +
@@ -636,21 +640,16 @@
         submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting Request...';
       }
 
-      let auditEmailSent = false;
-      try {
-        const formData = new FormData(auditForm);
-        if (!formData.get('form_type')) formData.set('form_type', 'audit');
-        formData.set('source_page', location.pathname);
-        const res = await fetch(auditForm.getAttribute('action') || 'api/send-mail.php', {
-          method: 'POST',
-          body: formData,
-          headers: { 'Accept': 'application/json' }
-        });
-        const resData = await res.json().catch(() => null);
-        if (res.ok && resData && resData.ok) auditEmailSent = true;
-      } catch (err) {
-        console.warn('Audit form network fallback:', err);
-      }
+      const trapEl = auditForm.querySelector('input[name="_gotcha"]');
+      if (trapEl && trapEl.value) return;
+
+      const auditEmailSent = await sendLeadEmail({
+        form_type: 'audit',
+        website_url: urlVal,
+        contact_info: contactVal,
+        primary_focus: focusVal,
+        source_page: location.pathname
+      });
 
       const waMsg = encodeURIComponent(`Hi Shashi, I requested a Free 3-Minute Video Website Audit for: ${urlVal} (Focus: ${focusVal}). My contact: ${contactVal}`);
       const waLink = `https://wa.me/917986288635?text=${waMsg}`;

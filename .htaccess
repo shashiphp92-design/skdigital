@@ -15,8 +15,8 @@
 # Custom 404 Error Page
 ErrorDocument 404 /404.html
 
-# Block direct HTTP access to private config, secrets, and dotfiles
-<FilesMatch "(^\.|mail-secrets(\.example)?\.php$)">
+# Block direct HTTP access to dotfiles
+<FilesMatch "^\.">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>

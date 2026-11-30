@@ -1682,7 +1682,7 @@
             <p class="form-sub">No credit card required. Reviewed personally by Shashi Kumar.</p>
             <div class="lazy-form-mount" style="min-height:290px">
             <template data-lazy-form>
-            <form id="freeAuditForm" action="api/send-mail.php" method="POST">
+            <form id="freeAuditForm" method="POST" novalidate>
               <input type="hidden" name="form_type" value="audit">
               <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true">
               <div class="form-group">
@@ -1906,7 +1906,7 @@
   </aside>
 
   <!-- Main JavaScript File -->
-  <script src="js/main.min.js?v=6.4" defer></script>
+  <script src="js/main.min.js?v=6.5" defer></script>
 
   <!-- Lightweight Dependency-Free Home Blog Slider Controller -->
   <script>
