@@ -554,25 +554,24 @@
       let emailSent = false;
       try {
         const emailPayload = {
+          form_type: 'contact',
           name: data.name,
           email: data.email,
           phone: data.phone || 'Not provided',
           service: data.service,
           budget: data.budget || 'Not specified',
           message: data.message,
-          _subject: '🚀 New Client Inquiry: ' + data.service + ' — ' + data.name,
-          _replyto: data.email,
-          _template: 'table',
-          _captcha: 'false'
+          source_page: data.source_page
         };
 
-        const res = await fetch('https://formsubmit.co/ajax/' + EMAIL, {
+        const res = await fetch('api/send-mail.php', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(emailPayload)
         });
 
-        if (res.ok) emailSent = true;
+        const resData = await res.json().catch(() => null);
+        if (res.ok && resData && resData.ok) emailSent = true;
       } catch (err) {
         emailSent = false;
       }
@@ -589,9 +588,11 @@
 
       showAlert(
         'success',
-        '✅ Thank you, ' + data.name + '! Your inquiry was received. Opening WhatsApp now for instant confirmation...'
+        emailSent
+          ? '✅ Thank you, ' + data.name + '! Your inquiry has been emailed directly. Opening WhatsApp now for instant confirmation...'
+          : '✅ Thank you, ' + data.name + '! Redirecting to WhatsApp now so your details reach Shashi immediately...'
       );
-      form.reset();
+      if (emailSent) form.reset();
 
       setTimeout(() => {
         window.open(waLink, '_blank', 'noopener');
@@ -635,13 +636,18 @@
         submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting Request...';
       }
 
+      let auditEmailSent = false;
       try {
         const formData = new FormData(auditForm);
-        await fetch(auditForm.action, {
+        if (!formData.get('form_type')) formData.set('form_type', 'audit');
+        formData.set('source_page', location.pathname);
+        const res = await fetch(auditForm.getAttribute('action') || 'api/send-mail.php', {
           method: 'POST',
           body: formData,
           headers: { 'Accept': 'application/json' }
         });
+        const resData = await res.json().catch(() => null);
+        if (res.ok && resData && resData.ok) auditEmailSent = true;
       } catch (err) {
         console.warn('Audit form network fallback:', err);
       }
@@ -653,7 +659,7 @@
         statusEl.style.display = 'block';
         statusEl.className = 'form-status success';
         statusEl.innerHTML = `
-          <strong><i class="fa-solid fa-check-circle"></i> Audit Request Received!</strong><br>
+          <strong><i class="fa-solid fa-check-circle"></i> ${auditEmailSent ? 'Audit Request Emailed & Received!' : 'Audit Request Ready via WhatsApp!'}</strong><br>
           Shashi will record your 3-minute video analysis within 24h.<br>
           <a href="${waLink}" target="_blank" rel="noopener" class="btn btn-whatsapp" style="margin-top:10px; display:inline-flex; align-items:center; gap:8px; padding:8px 16px; font-size:0.9rem;">
             <i class="fa-brands fa-whatsapp"></i> Confirm via WhatsApp Now &rarr;
@@ -661,7 +667,7 @@
         `;
       }
 
-      auditForm.reset();
+      if (auditEmailSent) auditForm.reset();
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalText;

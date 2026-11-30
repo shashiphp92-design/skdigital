@@ -11,3 +11,10 @@ desktop.ini
 # Editor / IDE
 .vscode/
 .idea/
+
+# Private secrets & environment files (never commit to Git)
+.env
+.env.*
+!.env.example
+api/mail-secrets.php
+api/*.secret.php

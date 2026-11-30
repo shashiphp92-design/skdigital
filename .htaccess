@@ -15,6 +15,17 @@
 # Custom 404 Error Page
 ErrorDocument 404 /404.html
 
+# Block direct HTTP access to private config, secrets, and dotfiles
+<FilesMatch "(^\.|mail-secrets(\.example)?\.php$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
 # 1. Enable Browser Caching via mod_expires
 <IfModule mod_expires.c>
   ExpiresActive On
