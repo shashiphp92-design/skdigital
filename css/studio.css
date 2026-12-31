@@ -201,7 +201,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .sk-header {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 60;
   background: rgba(248, 250, 252, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -304,9 +304,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 .sk-mobile-drawer {
+  position: fixed;
+  top: 63px;
+  right: 0;
+  width: 70vw;
+  max-width: 320px;
+  height: calc(100vh - 63px);
+  height: calc(100dvh - 63px);
+  z-index: 65;
   border-top: 1px solid var(--border-light);
+  border-left: 1px solid var(--border-light);
   background: var(--surface-white);
-  padding: 16px;
+  padding: 18px 16px 80px;
+  overflow-y: auto;
+  box-shadow: -16px 0 36px rgba(7, 17, 31, 0.16);
 }
 .sk-mobile-drawer[hidden] { display: none; }
 .sk-mobile-drawer nav {
@@ -324,6 +335,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .sk-mobile-drawer nav a.is-active {
   background: var(--surface-muted);
   color: var(--blue-600);
+}
+.sk-mobile-drawer nav a.sk-btn-primary,
+.sk-mobile-drawer nav a.sk-btn-primary:hover {
+  background: var(--blue-600);
+  color: #FFFFFF;
 }
 
 /* ---------- 3. HERO SECTION ---------- */
@@ -1683,11 +1699,23 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .sk-contact-grid { grid-template-columns: 0.95fr 1.05fr; }
 }
 .sk-form-card {
-  padding: 28px;
+  padding: 18px 14px;
   border-radius: var(--radius-lg);
   background: var(--surface-white);
   border: 1px solid var(--border-light);
   box-shadow: var(--shadow-sm);
+}
+@media (min-width: 640px) {
+  .sk-form-card { padding: 28px; }
+}
+@media (max-width: 639px) {
+  .sk-form-card,
+  .contact-form,
+  .form-card,
+  .audit-card,
+  #local-quote .p-gutter-xl {
+    padding: 18px 14px !important;
+  }
 }
 .sk-form-msg {
   padding: 12px 14px;
@@ -2157,16 +2185,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   }
 }
 
-/* ---------- FLOATING WHATSAPP BUTTON ---------- */
+/* ---------- FLOATING WHATSAPP BUTTON (Desktop Only) ---------- */
 .sk-float-wa {
+  display: none;
   position: fixed;
-  right: 14px;
-  bottom: 62px;
+  right: 24px;
+  bottom: 24px;
   z-index: 46;
-  display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px;
+  padding: 12px 18px;
   border-radius: 999px;
   background: var(--whatsapp);
   color: #FFFFFF;
@@ -2188,14 +2216,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   background: var(--whatsapp-hover);
   transform: translateY(-2px) scale(1.03);
 }
-.sk-float-wa-text { display: none; }
 @media (min-width: 1024px) {
-  .sk-float-wa {
-    right: 24px;
-    bottom: 24px;
-    padding: 12px 18px;
-  }
-  .sk-float-wa-text { display: inline; }
+  .sk-float-wa { display: inline-flex; }
 }
 @keyframes skWaPulse {
   0% { transform: scale(1); opacity: 0.75; }
