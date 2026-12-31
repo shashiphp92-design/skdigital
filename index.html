@@ -50,13 +50,16 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["ProfessionalService", "Organization"],
+        "@type": ["ProfessionalService", "Organization", "LocalBusiness"],
         "@id": "https://skdigital.cloud/#business",
-        "name": "SK Digital",
-        "alternateName": "Shashi Kumar - SK Digital",
+        "name": "Shashi Kumar - SK Digital",
+        "alternateName": "SK Digital",
         "founder": {
           "@type": "Person",
-          "name": "Shashi Kumar"
+          "@id": "https://skdigital.cloud/#founder",
+          "name": "Shashi Kumar",
+          "url": "https://skdigital.cloud/about.html",
+          "worksFor": { "@id": "https://skdigital.cloud/#business" }
         },
         "url": "https://skdigital.cloud/",
         "logo": "https://skdigital.cloud/images/sk-logo-wide.png",
@@ -67,16 +70,39 @@
         "priceRange": "₹4,999 - ₹50,000+",
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": "Kharar, Ajitgarh (Mohali)",
+          "streetAddress": "2, Green Valley, Sector 127, Shivalik City",
+          "addressLocality": "Kharar",
           "addressRegion": "Punjab",
+          "postalCode": "140301",
           "addressCountry": "IN"
         },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 30.7463,
+          "longitude": 76.6469
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "10:00",
+            "closes": "22:00"
+          }
+        ],
         "areaServed": ["Kharar", "Ajitgarh", "Mohali", "Chandigarh", "Panchkula", "Zirakpur", "Punjab", "Haryana", "India", "Worldwide"],
         "hasMap": "https://share.google/NuBXei5OWI2OQHSFN",
         "sameAs": [
           "https://wa.me/917986288635",
-          "https://share.google/NuBXei5OWI2OQHSFN"
+          "https://share.google/NuBXei5OWI2OQHSFN",
+          "https://github.com/shashiphp92-design"
         ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://skdigital.cloud/#website",
+        "url": "https://skdigital.cloud/",
+        "name": "Shashi Kumar - SK Digital",
+        "publisher": { "@id": "https://skdigital.cloud/#business" }
       },
       {
         "@type": "FAQPage",
