@@ -2157,6 +2157,52 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   }
 }
 
+/* ---------- FLOATING WHATSAPP BUTTON ---------- */
+.sk-float-wa {
+  position: fixed;
+  right: 14px;
+  bottom: 62px;
+  z-index: 46;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 999px;
+  background: var(--whatsapp);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 10px 26px rgba(21, 128, 61, 0.38);
+  transition: transform 0.22s var(--ease-out), background-color 0.2s ease;
+}
+.sk-float-wa::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid rgba(34, 197, 94, 0.55);
+  animation: skWaPulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+.sk-float-wa:hover {
+  background: var(--whatsapp-hover);
+  transform: translateY(-2px) scale(1.03);
+}
+.sk-float-wa-text { display: none; }
+@media (min-width: 1024px) {
+  .sk-float-wa {
+    right: 24px;
+    bottom: 24px;
+    padding: 12px 18px;
+  }
+  .sk-float-wa-text { display: inline; }
+}
+@keyframes skWaPulse {
+  0% { transform: scale(1); opacity: 0.75; }
+  70% { transform: scale(1.28); opacity: 0; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
