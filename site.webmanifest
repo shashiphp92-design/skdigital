@@ -1,12 +1,14 @@
 {
-  "name": "Shashi Kumar – Full-Stack Web Developer & Consultant",
-  "short_name": "Shashi Kumar",
-  "description": "Portfolio of Shashi Kumar — Full-stack developer specializing in PHP, Laravel, WordPress, Shopify, Node.js and React.",
-  "start_url": "./",
+  "name": "SK Digital — Independent Web Development Studio",
+  "short_name": "SK Digital",
+  "description": "Independent web development studio in Kharar, Mohali building custom business websites, e-commerce stores, and web applications.",
+  "start_url": "/",
   "display": "standalone",
-  "background_color": "#070a12",
-  "theme_color": "#070a12",
+  "background_color": "#07111F",
+  "theme_color": "#07111F",
   "icons": [
-    { "src": "images/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "images/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "images/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "images/favicon-32.png", "sizes": "32x32", "type": "image/png" }
   ]
 }
