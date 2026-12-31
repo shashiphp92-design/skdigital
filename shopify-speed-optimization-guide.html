@@ -64,7 +64,7 @@
   <!-- Core Stylesheet with Cache Busting -->
   <link rel="preload" href="fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.min.css?v=6.4">
+  <link rel="stylesheet" href="css/style.min.css?v=6.5">
   <link rel="stylesheet" href="css/fa.min.css?v=6.4">
 
   <!-- Scoped Mobile Responsive Styling for Featured Media (Cache-Proof) -->
@@ -192,43 +192,92 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="css/studio.min.css?v=2">
 </head>
 <body>
   <!-- ================= STICKY GLASSMORPHIC NAVBAR ================= -->
-  <header class="site-header" id="site-header">
-    <div class="container nav-wrap">
-      <a href="index.html" class="logo" aria-label="SK DIGITAL — Shashi Kumar">
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+  <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></symbol>
+  <symbol id="ic-chat" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></symbol>
+  <symbol id="ic-ext" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></symbol>
+  <symbol id="ic-chev" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></symbol>
+  <symbol id="ic-drag" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5V7zm8 10l5-5-5-5v10z"/></symbol>
+</svg>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+  <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></symbol>
+  <symbol id="ic-chat" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></symbol>
+  <symbol id="ic-ext" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></symbol>
+  <symbol id="ic-chev" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></symbol>
+  <symbol id="ic-drag" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5V7zm8 10l5-5-5-5v10z"/></symbol>
+</svg>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+  <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></symbol>
+  <symbol id="ic-chat" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></symbol>
+  <symbol id="ic-ext" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></symbol>
+  <symbol id="ic-chev" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></symbol>
+  <symbol id="ic-drag" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5V7zm8 10l5-5-5-5v10z"/></symbol>
+</svg>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+  <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></symbol>
+  <symbol id="ic-chat" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></symbol>
+  <symbol id="ic-ext" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></symbol>
+  <symbol id="ic-chev" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></symbol>
+  <symbol id="ic-drag" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5V7zm8 10l5-5-5-5v10z"/></symbol>
+</svg>
+  <header class="sk-header">
+    <div class="sk-container sk-header-inner">
+      <a href="/" class="sk-brand" aria-label="SK Digital — Independent Web Development Studio">
         <picture>
-          <source srcset="images/logo.webp" type="image/webp">
-          <img src="images/logo.png" alt="SK Digital Logo" class="logo-img" width="60" height="60" fetchpriority="high" decoding="async">
+          <source srcset="images/sk-logo-wide.webp" type="image/webp">
+          <img src="images/sk-logo-wide.png" alt="SK Digital" width="179" height="38" fetchpriority="high" decoding="async">
         </picture>
-        <div class="logo-text">
-          <span class="brand-title">SK DIGITAL <span class="logo-badge-cloud">.cloud</span></span>
-          <span class="brand-sub">Shashi Kumar</span>
-        </div>
       </a>
 
-      <nav class="nav-menu" id="nav-menu" aria-label="Main navigation">
-        <a href="index.html#hero-section">Home</a>
-        <a href="index.html#services">Services</a>
-        <a href="cost-calculator.html">Estimator</a>
-        <a href="index.html#technologies">Stack</a>
-        <a href="index.html#comparison">Why Me</a>
-        <a href="about.html">About</a>
-        <a href="blog.html" class="active">Blog</a>
-        <a href="index.html#faq">FAQ</a>
-        <a href="index.html#contact">Contact</a>
+      <nav class="sk-nav" aria-label="Primary Navigation">
+        <a href="/">Home</a>
+          <a href="/#services">Services</a>
+          <a href="/#work">Our Work</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="about.html">About</a>
+          <a href="blog.html" class="is-active" aria-current="page">Blog</a>
+          <a href="contact.html">Contact</a>
       </nav>
 
-      <div class="nav-cta">
-        <a href="contact.html" class="btn btn-outline">Hire Me</a>
-        <a href="https://wa.me/917986288635?text=Hi%20Shashi%2C%20I%20read%20your%20Shopify%20speed%20guide%20and%20want%20to%20optimize%20my%20store." target="_blank" rel="noopener" class="btn btn-whatsapp" data-wa-message="Hi Shashi, I read your Shopify speed guide and want to optimize my store." aria-label="Chat on WhatsApp">
-          <i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span>
-        </a>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
-          <i class="fa-solid fa-bars"></i>
+      <div class="sk-header-actions">
+        <a href="/#quote" class="sk-btn sk-btn-primary sk-header-cta">Get a Free Quote</a>
+        <button type="button" id="sk-menu-toggle" class="sk-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sk-mobile-drawer">
+          <svg class="sk-icon" style="font-size:22px" aria-hidden="true"><use href="#ic-menu"/></svg>
         </button>
       </div>
+    </div>
+
+    <div id="sk-mobile-drawer" class="sk-mobile-drawer" hidden>
+      <nav aria-label="Mobile Navigation">
+        <a href="/">Home</a>
+        <a href="/#services">Services</a>
+        <a href="/#work">Our Work</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="blog.html" class="is-active" aria-current="page">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="/#quote" class="sk-btn sk-btn-primary" style="margin-top:8px;">Get a Free Quote</a>
+      </nav>
     </div>
   </header>
 
@@ -237,7 +286,7 @@
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a>
+          <a href="/">Home</a>
           <span>/</span>
           <a href="blog.html">Blog &amp; Knowledge Base</a>
           <span>/</span>
@@ -486,53 +535,76 @@
   </main>
 
   <!-- Site Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
+          <footer class="sk-footer">
+    <div class="sk-container">
+      <div class="sk-footer-grid">
         <div>
-          <a href="index.html" class="logo" aria-label="SK Digital — Shashi Kumar">
-            <picture><source srcset="images/logo.webp" type="image/webp"><img src="images/logo.png" alt="SK Digital Logo" class="logo-img" width="60" height="60" loading="lazy" decoding="async"></picture>
-            <div class="logo-text">
-              <span class="brand-title">SK DIGITAL <span class="logo-badge-cloud">.cloud</span></span>
-              <span class="brand-sub">Shashi Kumar</span>
-            </div>
+          <a href="/" class="sk-brand" aria-label="SK Digital Home" style="background:#fff;padding:8px 12px;border-radius:8px;display:inline-flex;">
+            <picture>
+              <source srcset="images/sk-logo-wide.webp" type="image/webp">
+              <img src="images/sk-logo-wide.png" alt="SK Digital" width="150" height="32" loading="lazy" decoding="async">
+            </picture>
           </a>
-          <p>Professional website design &amp; development, testing, bug fixing, optimization and maintenance services. Expert in PHP, Laravel, WordPress, Shopify, Node.js &amp; React.</p>
+          <p style="margin-top:14px;font-size:14px;color:#94A3B8;max-width:34ch;">
+            Independent web development studio based in Kharar, Mohali, Punjab, India — building fast, conversion-focused websites and custom web applications for businesses across India and worldwide.
+          </p>
+          <p style="margin-top:10px;font-family:var(--font-mono);font-size:12.5px;color:#22D3EE;">
+            Kharar, Mohali, Punjab, India
+          </p>
         </div>
-        <nav aria-label="Footer services"><h4>Services</h4><ul>
-          <li><a href="website-development.html">Website Development</a></li>
-          <li><a href="website-optimization.html">Website Optimization</a></li>
-          <li><a href="website-bug-fixing.html">Website Bug Fixing</a></li>
-          <li><a href="website-maintenance.html">Website Maintenance</a></li>
-          <li><a href="software-testing.html">Software Testing</a></li>
-          <li><a href="mobile-app-development.html">Mobile App Development</a></li>
-          <li><a href="website-audit.html">UX/UI Audit Report</a></li>
-        </ul></nav>
-        <nav aria-label="Quick links"><h4>Quick Links</h4><ul>
-          <li><a href="about.html">About Me</a></li>
-          <li><a href="blog.html">Blog &amp; Knowledge Base</a></li>
-          <li><a href="index.html#technologies">Technologies</a></li>
-          <li><a href="cost-calculator.html">Cost Estimator</a></li>
-          <li><a href="index.html#faq">FAQ</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a href="privacy-policy.html">Privacy Policy</a></li>
-        </ul></nav>
-        <div><h4>Contact</h4><ul class="contact-list">
-          <li><i class="fa-brands fa-whatsapp"></i><a href="https://wa.me/917986288635?text=Hi%20Shashi%2C%20I" target="_blank" rel="noopener" data-wa-message="Hi Shashi, I'd like to discuss a project.">+91 79862 88635</a></li>
-          <li><i class="fa-solid fa-envelope"></i><a href="mailto:shashi@skdigital.cloud">shashi@skdigital.cloud</a></li>
-          <li><i class="fa-brands fa-google"></i><a href="https://share.google/NuBXei5OWI2OQHSFN" target="_blank" rel="noopener noreferrer">Google Business Profile (5.0 ★)</a></li>
-          <li><i class="fa-solid fa-location-dot"></i><span>India · Serving clients worldwide</span></li>
-          <li><i class="fa-solid fa-clock"></i><span>Mon - Sun: 10:00 AM – 10:00 PM IST</span></li>
-        </ul></div>
+
+        <div>
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/#work">Our Work</a></li>
+            <li><a href="/#pricing">Pricing Packages</a></li>
+            <li><a href="about.html">About Studio</a></li>
+            <li><a href="blog.html">Blog &amp; Guides</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="cost-calculator.html">Project Cost Calculator</a></li>
+            <li><a href="case-studies.html">Case Studies</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Services &amp; Locations</h3>
+          <ul>
+            <li><a href="website-development.html">Website Development</a></li>
+            <li><a href="website-optimization.html">Speed Optimization</a></li>
+            <li><a href="website-bug-fixing.html">Bug Fixing &amp; Support</a></li>
+            <li><a href="website-maintenance.html">Website Maintenance</a></li>
+            <li><a href="software-testing.html">Software Testing &amp; QA</a></li>
+            <li><a href="mobile-app-development.html">Mobile App Development</a></li>
+            <li><a href="web-design-kharar.html">Web Design in Kharar</a></li>
+            <li><a href="web-development-mohali-chandigarh.html">Web Dev in Mohali &amp; Chandigarh</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Direct Contact</h3>
+          <ul>
+            <li><a href="https://wa.me/917986288635?text=Hello%20SK%20Digital%2C%20I%20would%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener noreferrer" style="color:#4ADE80;font-family:var(--font-mono);">WhatsApp: +91 79862 88635</a></li>
+            <li><a href="tel:+917986288635">Call: +91 79862 88635</a></li>
+            <li><a href="mailto:shashi@skdigital.cloud">shashi@skdigital.cloud</a></li>
+            <li><a href="https://share.google/NuBXei5OWI2OQHSFN" target="_blank" rel="noopener noreferrer">Google Business Profile</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Shashi Kumar. All rights reserved.</span>
-        <span><a href="privacy-policy.html">Privacy Policy</a> · <a href="sitemap.xml">Sitemap</a></span>
+
+      <div class="sk-footer-bottom">
+        <span>© 2026 SK Digital. All rights reserved.</span>
+        <span><a href="privacy-policy.html">Privacy Policy</a> · Built by SK Digital</span>
       </div>
     </div>
   </footer>
 
-  <a href="https://wa.me/917986288635?text=Hi%20Shashi%2C%20I%20have%20a%20question%20about%20Shopify%20speed." target="_blank" rel="noopener" class="wa-float" data-wa-message="Hi Shashi, I have a question about Shopify speed." aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i><span class="tooltip">Chat with me on WhatsApp</span></a>
-  <script src="js/main.min.js?v=6.6" defer></script>
+  <div class="sk-mobile-bar" role="region" aria-label="Quick Contact Actions">
+    <a href="tel:+917986288635"><svg class="sk-icon" aria-hidden="true"><use href="#ic-phone"/></svg><span>Call Now</span></a>
+    <a href="https://wa.me/917986288635?text=Hello%20SK%20Digital%2C%20I%20would%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener noreferrer" class="bar-wa"><svg class="sk-icon" aria-hidden="true"><use href="#ic-chat"/></svg><span>WhatsApp</span></a>
+    <a href="/#quote" class="bar-quote"><span>Get Quote</span></a>
+  </div>
+  <script src="js/main.min.js?v=6.4" defer></script>
+  <script src="js/studio.min.js?v=2" defer></script>
 </body>
 </html>

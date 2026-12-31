@@ -519,6 +519,37 @@
     const form = document.getElementById('lead-form');
     if (!form) return;
 
+    try {
+      const rawDraft = sessionStorage.getItem('skdigital_quote_draft');
+      if (rawDraft) {
+        const draft = JSON.parse(rawDraft);
+        sessionStorage.removeItem('skdigital_quote_draft');
+        if (draft && draft.message && form.message) {
+          form.message.value = draft.message;
+        }
+        if (draft && form.service) {
+          const contactMap = {
+            webdev: 'Website Development',
+            ecommerce: 'Website Development',
+            mobile: 'Mobile App Development',
+            speed: 'Website Optimization',
+            qa: 'Software Testing',
+            bugfix: 'Website Bug Fixing',
+            maintenance: 'Website Maintenance',
+            audit: 'UX/UI Audit Report'
+          };
+          const mapped = contactMap[draft.serviceKey] || draft.service || '';
+          for (let i = 0; i < form.service.options.length; i++) {
+            const opt = form.service.options[i];
+            if (opt.value === draft.service || opt.value === mapped || opt.text.includes(mapped)) {
+              form.service.selectedIndex = i;
+              break;
+            }
+          }
+        }
+      }
+    } catch (e) {}
+
     const alertBox = form.querySelector('.form-alert');
     const submitBtn = form.querySelector('button[type="submit"]');
 

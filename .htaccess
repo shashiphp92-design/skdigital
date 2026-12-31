@@ -3,7 +3,11 @@
 # SK Digital (skdigital.cloud)
 # ============================================================
 
-# 0. Canonical Redirects & Error Handling
+# 0. Canonical Redirects, PageSpeed & Error Handling
+<IfModule pagespeed_module>
+  ModPagespeed off
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 

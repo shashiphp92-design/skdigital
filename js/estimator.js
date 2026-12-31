@@ -1099,49 +1099,58 @@
       if (emailLockBtn) {
         emailLockBtn.onclick = (e) => {
           e.preventDefault();
+          const draftMsg =
+            `Estimated Project Scope from Calculator:\n` +
+            `• Service: ${spec.name}\n` +
+            `• Scope: ${scopeDescription}\n` +
+            `• Delivery Pace: ${urgencyLabel}\n` +
+            `• Optional Extras: ${selectedFeatureNames.join(', ') || 'None (Base Scope)'}\n` +
+            `• Est. Budget Range: ${formattedPrice}\n` +
+            `• Est. Timeline: ${timelineText}\n\n` +
+            `Hi Shashi, please review this estimate and send an official detailed proposal.`;
+
+          const serviceSelectMap = {
+            webdev: 'Custom Website Development',
+            ecommerce: 'E-Commerce Store',
+            mobile: 'Mobile App Development',
+            speed: 'Speed Optimization',
+            qa: 'Software QA Testing',
+            bugfix: 'Emergency Bug Fixing',
+            maintenance: 'Website Maintenance & Security AMC',
+            audit: 'UI/UX & CRO Audit'
+          };
+          const targetVal = serviceSelectMap[serviceKey] || 'Custom Website Development';
+
           const contactSection = document.getElementById('contact');
           const messageTextarea = document.getElementById('message');
           const serviceSelect = document.getElementById('service');
 
-          if (messageTextarea) {
-            messageTextarea.value =
-              `Estimated Project Scope from Calculator:\n` +
-              `• Service: ${spec.name}\n` +
-              `• Scope: ${scopeDescription}\n` +
-              `• Delivery Pace: ${urgencyLabel}\n` +
-              `• Optional Extras: ${selectedFeatureNames.join(', ') || 'None (Base Scope)'}\n` +
-              `• Est. Budget Range: ${formattedPrice}\n` +
-              `• Est. Timeline: ${timelineText}\n\n` +
-              `Hi Shashi, please review this estimate and send an official detailed proposal.`;
-          }
-
-          if (serviceSelect) {
-            const serviceSelectMap = {
-              webdev: 'Custom Website Development',
-              ecommerce: 'E-Commerce Store',
-              mobile: 'Mobile App Development',
-              speed: 'Speed Optimization',
-              qa: 'Software QA Testing',
-              bugfix: 'Emergency Bug Fixing',
-              maintenance: 'Website Maintenance & Security AMC',
-              audit: 'UI/UX & CRO Audit'
-            };
-            const targetVal = serviceSelectMap[serviceKey] || 'Custom Website Development';
-            for (let i = 0; i < serviceSelect.options.length; i++) {
-              if (
-                serviceSelect.options[i].value === targetVal ||
-                serviceSelect.options[i].text.includes(targetVal) ||
-                serviceSelect.options[i].value.toLowerCase().includes(serviceKey)
-              ) {
-                serviceSelect.selectedIndex = i;
-                break;
+          if (contactSection && messageTextarea) {
+            messageTextarea.value = draftMsg;
+            if (serviceSelect) {
+              for (let i = 0; i < serviceSelect.options.length; i++) {
+                if (
+                  serviceSelect.options[i].value === targetVal ||
+                  serviceSelect.options[i].text.includes(targetVal) ||
+                  serviceSelect.options[i].value.toLowerCase().includes(serviceKey)
+                ) {
+                  serviceSelect.selectedIndex = i;
+                  break;
+                }
               }
             }
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+            return;
           }
 
-          if (contactSection) {
-            contactSection.scrollIntoView({ behavior: 'smooth' });
-          }
+          try {
+            sessionStorage.setItem('skdigital_quote_draft', JSON.stringify({
+              serviceKey: serviceKey,
+              service: targetVal,
+              message: draftMsg
+            }));
+          } catch (err) {}
+          window.location.href = 'contact.html#inquiry-form';
         };
       }
     };
