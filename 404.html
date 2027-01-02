@@ -5,6 +5,15 @@
   <meta name="referrer" content="no-referrer-when-downgrade">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>
+    (function () {
+      var p = (window.location.pathname || '').toLowerCase();
+      var dest = p.indexOf('cost-calculator') !== -1
+        ? 'https://skdigital.cloud/#pricing'
+        : 'https://skdigital.cloud/';
+      window.location.replace(dest);
+    })();
+  </script>
+  <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
@@ -28,8 +37,8 @@
   <title>Page Not Found (404) | SK Digital</title>
   <meta name="description" content="The page you requested could not be found on SK Digital.">
   
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <link rel="canonical" href="https://skdigital.cloud/404.html">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://skdigital.cloud/">
   <meta name="theme-color" content="#07111F">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://skdigital.cloud/404.html">
