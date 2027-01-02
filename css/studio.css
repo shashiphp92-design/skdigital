@@ -2233,3 +2233,5 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     scroll-behavior: auto !important;
   }
 }
+
+section[id], div[id], main[id] { scroll-margin-top: 84px; }

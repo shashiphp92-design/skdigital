@@ -14,10 +14,19 @@
   # 301 Redirect /index.html to / (prevents duplicate URLs in Search Console)
   RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html\ HTTP/ [NC]
   RewriteRule ^index\.html$ https://skdigital.cloud/ [R=301,L]
+
+  # 301 Redirect retired /cost-calculator.html to /#pricing
+  RewriteRule ^cost-calculator\.html$ https://skdigital.cloud/#pricing [R=301,NE,L]
+
+  # 301 Redirect any non-existent page URLs to homepage (avoid 404s for removed pages)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} !\.(css|js|png|jpg|jpeg|webp|gif|svg|woff2?|ttf|ico|xml|txt|json|pdf)$ [NC]
+  RewriteRule ^ https://skdigital.cloud/ [R=301,L]
 </IfModule>
 
-# Custom 404 Error Page
-ErrorDocument 404 /404.html
+# Fallback 404 to homepage
+ErrorDocument 404 /index.html
 
 # Block direct HTTP access to dotfiles
 <FilesMatch "^\.">

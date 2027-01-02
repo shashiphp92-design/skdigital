@@ -138,6 +138,20 @@
         }
       });
     });
+
+    const srvMoreBtn = document.getElementById('sk-srv-more-btn');
+    if (srvMoreBtn) {
+      srvMoreBtn.addEventListener('click', () => {
+        const extraRows = [...srvAccordion.querySelectorAll('.sk-srv-extra')];
+        const expanded = srvMoreBtn.getAttribute('aria-expanded') === 'true';
+        extraRows.forEach((r) => {
+          if (expanded) r.setAttribute('hidden', '');
+          else r.removeAttribute('hidden');
+        });
+        srvMoreBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        srvMoreBtn.textContent = expanded ? 'Explore All Services (12)' : 'Show Top 6 Services';
+      });
+    }
   }
 
   /* 5. Pricing Comparison Toggle */
@@ -262,11 +276,11 @@
       const btn = document.getElementById('sk-c-submit');
 
       const digits = phone.replace(/\D/g, '');
-      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       if (name.length < 2 || digits.length < 10 || !emailOk || details.length < 5) {
         if (okBox) okBox.setAttribute('hidden', '');
         if (errBox) {
-          errBox.textContent = 'Please complete your name, 10-digit phone number, valid email, and project requirements.';
+          errBox.textContent = 'Please complete your name, 10-digit phone number, project requirements (and a valid email if provided).';
           errBox.removeAttribute('hidden');
         }
         return;
@@ -290,7 +304,7 @@
         }
         contactForm.reset();
       } else {
-        const waText = `Hello SK Digital, I am ${name} (${phone}, ${email}). Service: ${service}, Budget: ${budget}. Details: ${details}`;
+        const waText = `Hello SK Digital, I am ${name} (${phone}${email ? ', ' + email : ''}). Service: ${service}, Budget: ${budget}. Details: ${details}`;
         if (okBox) {
           okBox.innerHTML = `Email relay could not confirm delivery right now. <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">Send directly on WhatsApp instead</a>.`;
           okBox.removeAttribute('hidden');
